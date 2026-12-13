@@ -51,9 +51,9 @@ func indent(params []string, input interface{}) (interface{}, error) {
 						builder.WriteString(" ")
 					}
 					builder.WriteString(strings.TrimSpace(lines[i]))
-					if i < len(lines)-1 {
-						builder.WriteString("\n")
-					}
+				}
+				if i < len(lines)-1 {
+					builder.WriteString("\n")
 				}
 			}
 

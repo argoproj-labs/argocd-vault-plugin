@@ -200,6 +200,14 @@ func TestIndent_multiline(t *testing.T) {
 	assertResultEqual(t, expected, res)
 }
 
+func TestIndent_multilineWithEmptyLines(t *testing.T) {
+	var data interface{} = "-----BEGIN PGP PUBLIC KEY BLOCK-----\n\nabc\n-----END PGP PUBLIC KEY BLOCK-----\n"
+	var expected interface{} = "-----BEGIN PGP PUBLIC KEY BLOCK-----\n\n  abc\n  -----END PGP PUBLIC KEY BLOCK-----\n"
+	res, err := indent([]string{"2"}, data)
+	assertErrorEqual(t, nil, err)
+	assertResultEqual(t, expected, res)
+}
+
 func TestIndent_singleline(t *testing.T) {
 	var data interface{} = "a-string"
 	var expected interface{} = "a-string"
